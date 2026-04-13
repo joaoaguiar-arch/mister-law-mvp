@@ -1,0 +1,54 @@
+name: Bug report
+description: Report a defect in parsing, QA, legal mining, editorial rewrite, or product generation.
+title: "[Bug]: "
+labels: ["type:bug", "status:ready-for-review"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting this issue.
+        Please provide enough context so we can reproduce and fix it quickly.
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Explain the bug and expected behavior.
+      placeholder: "Expected X, got Y..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: repro
+    attributes:
+      label: Reproduction steps
+      description: Share exact CLI command or pipeline call used.
+      placeholder: |
+        1. Run ...
+        2. Open ...
+        3. Observe ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs / outputs
+      description: Paste relevant run_id, audit snippet, or traceback.
+      render: shell
+
+  - type: dropdown
+    id: agent
+    attributes:
+      label: Related agent
+      options:
+        - agent:orchestrator
+        - agent:fgv
+        - agent:parser
+        - agent:qa
+        - agent:legal-miner
+        - agent:editorial
+        - agent:composer
+        - agent:growth
+    validations:
+      required: true

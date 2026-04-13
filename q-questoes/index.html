@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Q-Questões | Dr. João</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700;900&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-0: #0c1d35;
+      --bg-1: #153256;
+      --panel: #f7f3ea;
+      --ink: #212a35;
+      --soft: #4b5c71;
+      --accent: #bb7426;
+      --accent-2: #0f6d66;
+      --ok: #146c43;
+      --bad: #9a1d2d;
+      --radius: 16px;
+      --shadow: 0 14px 35px rgba(0, 0, 0, 0.24);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: "Space Grotesk", "Segoe UI", sans-serif;
+      background:
+        radial-gradient(1000px 600px at -20% -20%, rgba(255, 204, 102, 0.12), transparent 60%),
+        radial-gradient(900px 500px at 120% 0%, rgba(15, 109, 102, 0.12), transparent 55%),
+        linear-gradient(150deg, var(--bg-0), var(--bg-1));
+      min-height: 100vh;
+    }
+    .wrap {
+      max-width: 1150px;
+      margin: 0 auto;
+      padding: 20px;
+      animation: rise .5s ease both;
+    }
+    .hero, .main-card {
+      background: var(--panel);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(12, 29, 53, 0.08);
+    }
+    .hero {
+      padding: 18px;
+      margin-bottom: 14px;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 14px;
+    }
+    h1, h2, h3 {
+      margin: 0 0 10px;
+      font-family: "Merriweather", Georgia, serif;
+    }
+    .meta {
+      color: var(--soft);
+      font-size: .92rem;
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .stat {
+      border: 1px solid rgba(12, 29, 53, .1);
+      border-radius: 12px;
+      padding: 10px;
+      background: #fff;
+    }
+    .stat b {
+      font-size: 1.2rem;
+      display: block;
+      color: #0f2540;
+    }
+    .main-card {
+      padding: 18px;
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    button, select, input[type="file"] {
+      font: inherit;
+      border-radius: 12px;
+      border: 1px solid rgba(12, 29, 53, .2);
+      padding: 10px 12px;
+      background: #fff;
+    }
+    button {
+      cursor: pointer;
+      transition: transform .18s ease;
+    }
+    button:hover { transform: translateY(-1px); }
+    .primary { background: var(--accent); color: #fff; border: none; }
+    .secondary { background: var(--accent-2); color: #fff; border: none; }
+    .progress {
+      height: 12px;
+      border-radius: 999px;
+      background: rgba(12, 29, 53, .1);
+      overflow: hidden;
+      margin: 10px 0 14px;
+    }
+    .progress span {
+      display: block;
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, #bb7426, #e7b16d);
+      transition: width .3s ease;
+    }
+    .question-title {
+      font-family: "Merriweather", Georgia, serif;
+      font-size: 1.05rem;
+      line-height: 1.6;
+      margin-bottom: 12px;
+    }
+    .alts { display: grid; gap: 8px; }
+    .alt {
+      text-align: left;
+      background: #fff;
+    }
+    .alt.ok {
+      background: #e8f7ee;
+      border-color: rgba(20, 108, 67, .3);
+      color: #0e4f31;
+    }
+    .alt.bad {
+      background: #faecef;
+      border-color: rgba(154, 29, 45, .3);
+      color: #6f1b27;
+    }
+    .feedback {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 12px;
+      background: #fff;
+      border: 1px dashed rgba(12, 29, 53, .22);
+      display: none;
+      line-height: 1.55;
+    }
+    .feedback.on { display: block; }
+    .links a {
+      color: #0f4f8c;
+      text-decoration: none;
+      font-weight: 700;
+    }
+    .status {
+      margin: 8px 0 0;
+      color: var(--soft);
+      min-height: 24px;
+    }
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; }
+      .stats { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 620px) {
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .wrap { padding: 12px; }
+    }
+    @keyframes rise {
+      from { opacity: .2; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <div>
+        <h1>Q-Questões</h1>
+        <p class="meta">Aplicação interativa de questões comentadas para OAB | Dr. João</p>
+        <p class="meta">Upload de ZIP com PDFs -> Parsing -> Quiz com feedback jurídico e links oficiais.</p>
+      </div>
+      <div class="stats">
+        <div class="stat"><span>Total</span><b id="statTotal">0</b></div>
+        <div class="stat"><span>Acertos</span><b id="statHits">0</b></div>
+        <div class="stat"><span>Progresso</span><b id="statProgress">0%</b></div>
+        <div class="stat"><span>Área</span><b id="statArea">-</b></div>
+      </div>
+    </section>
+
+    <section class="main-card">
+      <div class="controls">
+        <input type="file" id="uploadZip" accept=".zip" />
+        <button class="primary" onclick="enviar()">Processar ZIP</button>
+        <button onclick="anterior()">Anterior</button>
+        <button class="secondary" onclick="proxima()">Próxima</button>
+      </div>
+
+      <div class="status" id="status"></div>
+      <div class="progress"><span id="progress"></span></div>
+
+      <div id="app" style="display:none;">
+        <h2 class="question-title" id="enunciado"></h2>
+        <div class="alts" id="alternativas"></div>
+        <div class="feedback" id="feedback"></div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    let questoes = [];
+    let index = 0;
+    let acertos = 0;
+    const respostas = {};
+
+    function mostrarStatus(msg) {
+      document.getElementById("status").innerText = msg;
+    }
+
+    function atualizarHeader(qAtual) {
+      document.getElementById("statTotal").innerText = String(questoes.length);
+      document.getElementById("statHits").innerText = String(acertos);
+      const progresso = questoes.length ? Math.round((Object.keys(respostas).length / questoes.length) * 100) : 0;
+      document.getElementById("statProgress").innerText = progresso + "%";
+      document.getElementById("progress").style.width = progresso + "%";
+      document.getElementById("statArea").innerText = qAtual?.area || "-";
+    }
+
+    async function enviar() {
+      const file = document.getElementById("uploadZip").files[0];
+      if (!file) {
+        mostrarStatus("Selecione um arquivo ZIP com PDFs.");
+        return;
+      }
+
+      const formData = new FormData();
+      formData.append("file", file);
+
+      mostrarStatus("Processando PDFs e reconstruindo questões...");
+      document.getElementById("app").style.display = "none";
+
+      const res = await fetch("/.netlify/functions/processar", {
+        method: "POST",
+        body: formData
+      });
+      if (!res.ok) {
+        const erro = await res.text();
+        mostrarStatus("Falha no processamento: " + erro);
+        return;
+      }
+
+      questoes = await res.json();
+      index = 0;
+      acertos = 0;
+      Object.keys(respostas).forEach(k => delete respostas[k]);
+
+      if (!Array.isArray(questoes) || !questoes.length) {
+        mostrarStatus("Nenhuma questão válida foi encontrada no ZIP.");
+        return;
+      }
+
+      mostrarStatus(`Processamento concluído: ${questoes.length} questões geradas.`);
+      document.getElementById("app").style.display = "block";
+      carregar();
+    }
+
+    function carregar() {
+      if (!questoes.length) return;
+      const q = questoes[index];
+      document.getElementById("enunciado").innerText = q.enunciado;
+      const altDiv = document.getElementById("alternativas");
+      altDiv.innerHTML = "";
+
+      ["A","B","C","D"].forEach((letra) => {
+        const btn = document.createElement("button");
+        btn.className = "alt";
+        btn.innerText = `${letra}) ${q[letra] || ""}`;
+        btn.onclick = () => responder(letra);
+
+        const marcada = respostas[q.id];
+        if (marcada) {
+          if (letra === q.gabarito) btn.classList.add("ok");
+          if (letra === marcada && marcada !== q.gabarito) btn.classList.add("bad");
+        }
+        altDiv.appendChild(btn);
+      });
+
+      const feed = document.getElementById("feedback");
+      const marcada = respostas[q.id];
+      if (marcada) {
+        const correto = marcada === q.gabarito;
+        feed.classList.add("on");
+        feed.innerHTML = `
+          <b style="color:${correto ? "var(--ok)" : "var(--bad)"}">
+            ${correto ? "✅ Correto" : "❌ Errado"} | Gabarito: ${q.gabarito}
+          </b><br><br>
+          <b>Comentário:</b><br>${q.comentario || "Sem comentário."}<br><br>
+          <div class="links">
+            📜 <a href="${q.planalto || "#"}" target="_blank">Lei (Planalto)</a> |
+            🎯 <a href="${q.fgv || "https://oab.fgv.br"}" target="_blank">Fonte FGV</a>
+          </div>
+        `;
+      } else {
+        feed.classList.remove("on");
+        feed.innerHTML = "";
+      }
+      atualizarHeader(q);
+    }
+
+    function responder(letra) {
+      const q = questoes[index];
+      if (respostas[q.id]) return;
+      respostas[q.id] = letra;
+      if (letra === q.gabarito) acertos += 1;
+      carregar();
+    }
+
+    function proxima() {
+      if (!questoes.length) return;
+      index = (index + 1) % questoes.length;
+      carregar();
+    }
+
+    function anterior() {
+      if (!questoes.length) return;
+      index = (index - 1 + questoes.length) % questoes.length;
+      carregar();
+    }
+  </script>
+</body>
+</html>

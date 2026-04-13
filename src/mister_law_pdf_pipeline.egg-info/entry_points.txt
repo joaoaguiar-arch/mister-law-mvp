@@ -1,0 +1,2 @@
+[console_scripts]
+mister-law = mister_law.cli:main

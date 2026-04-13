@@ -1,0 +1,18 @@
+{
+  "final_dir": "C:\\Users\\laisb\\OneDrive\\Documentos\\New project\\outputs\\MVP_FINAL_20260407_075127",
+  "zip": "C:\\Users\\laisb\\OneDrive\\Documentos\\New project\\outputs\\MVP_FINAL_20260407_075127.zip",
+  "best_run": {
+    "run": "run_20260407_052545",
+    "path": "C:\\Users\\laisb\\OneDrive\\Documentos\\New project\\outputs\\run_20260407_052545",
+    "delivered": 250,
+    "approved": 318,
+    "total": 325,
+    "ratio": 0.9784615384615385,
+    "score": 415.84615384615387,
+    "generated_at": "2026-04-07T05:27:53",
+    "source_policy": "FGV + Planalto",
+    "dr_name": "Dr. Joao",
+    "packs_generated": 1
+  },
+  "runs_considered": 28
+}
