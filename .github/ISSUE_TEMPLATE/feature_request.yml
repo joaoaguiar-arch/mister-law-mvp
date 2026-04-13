@@ -1,0 +1,45 @@
+name: Feature request
+description: Propose a new capability for the legal pipeline, agent ecosystem, or growth engine.
+title: "[Feature]: "
+labels: ["type:feature", "status:ready-for-review"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem statement
+      description: What problem are we solving and why now?
+      placeholder: "Today we cannot..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: Describe the expected behavior and architecture impact.
+      placeholder: "We should add..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: Define objective conditions for completion.
+      placeholder: |
+        - Given ...
+        - When ...
+        - Then ...
+    validations:
+      required: true
+
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Priority
+      options:
+        - priority:p0
+        - priority:p1
+        - priority:p2
+    validations:
+      required: true

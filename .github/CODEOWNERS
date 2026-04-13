@@ -1,0 +1,7 @@
+# Update with your exact GitHub handle/team if different.
+* @laisb
+
+# Core product and pipeline ownership
+/src/mister_law/ @laisb
+/tests/ @laisb
+/.github/ @laisb
